@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://gaminorealestate.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gaminorealestate.com/gaminorealestate-welcome-thumb-1280x720.jpg</video:thumbnail_loc>
+      <video:title>Gamino Real Estate — Welcome to Milwaukee Rentals &amp; Creative Real Estate Solutions</video:title>
+      <video:description>Local family-owned Southeast Wisconsin real estate team offering well-maintained Milwaukee rentals and direct creative real estate solutions across Milwaukee and Brookfield.</video:description>
+      <video:content_loc>https://gaminorealestate.com/gaminorealestate-welcome-milwaukee-wisconsin.mp4</video:content_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-24T00:00:00-06:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+</urlset>

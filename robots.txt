@@ -57,3 +57,4 @@ Allow: /
 
 Sitemap: https://gaminorealestate.com/sitemap.xml
 Sitemap: https://gaminorealestate.com/sitemap-images.xml
+Sitemap: https://gaminorealestate.com/video-sitemap.xml
