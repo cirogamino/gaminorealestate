@@ -13,12 +13,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Agenda una visita — Gamino Real Estate | Book a viewing</title>
-<meta name="description" content="Agenda una visita con la familia Gamino: apartamentos y locales comerciales en el sur de Milwaukee. Elige el día y la hora — confirmamos por texto. Book a viewing, direct with the family."/>
+<meta name="description" content="Agenda una visita con la familia Gamino: apartamentos y locales comerciales en el sur de Milwaukee. Elige el día y la hora — la familia te confirma. Book a viewing, direct with the family."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://gaminorealestate.com/agenda"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Agenda una visita — Gamino Real Estate"/>
-<meta property="og:description" content="Elige día y hora para conocer apartamentos y locales en el sur de Milwaukee. Confirmamos por texto."/>
+<meta property="og:description" content="Elige día y hora para conocer apartamentos y locales en el sur de Milwaukee. La familia te confirma."/>
 <meta property="og:image" content="https://gaminorealestate.com/og.jpg?v=2"/>
 <meta name="theme-color" content="#f7f2e7"/>
 <link rel="icon" type="image/jpeg" href="/logo-crest-gold.jpg?v=2"/>
@@ -53,86 +53,116 @@ footer{margin-top:26px;padding:20px 0 40px;text-align:center;color:var(--dim);fo
 
 .langbtn{position:fixed;top:14px;right:14px;z-index:50;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(247,242,233,.92);color:var(--gold);font-weight:700;font-size:.8rem;cursor:pointer;font-family:var(--sans)}
 .langbtn:hover{background:var(--gold);color:#fff}
+
+.hero{padding:14px 0 6px}.sub{margin-bottom:18px}
+fieldset{border:0;min-width:0}
+legend{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin-bottom:10px;padding:0}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:block;margin:0;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400;cursor:pointer}
+.opt input,.slot input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.opt span{display:block;padding:13px 15px;border:1px solid rgba(34,26,16,.2);border-radius:12px;background:var(--bg);font-size:.92rem;line-height:1.4}
+.opt b{display:block;font-size:1rem}
+.opt input:checked+span,.slot input:checked+span{border-color:#7d5a17;box-shadow:inset 0 0 0 2px #7d5a17;background:#fff8e8}
+.opt input:focus-visible+span,.slot input:focus-visible+span,.day:focus-visible,button:focus-visible,.langbtn:focus-visible{outline:3px solid #2d5fa8;outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+.day{flex:none;min-width:74px;padding:10px 8px;border-radius:12px;border:1px solid rgba(34,26,16,.2);background:var(--bg);color:var(--ink);font-size:.82rem;line-height:1.3;font-weight:500}
+.day b{display:block;font-size:1.05rem}
+.day:hover{background:#fff8e8}.day[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-top:6px}
+.slot{position:relative;display:block;margin:0;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.slot span{display:block;text-align:center;padding:12px 6px;border:1px solid rgba(34,26,16,.2);border-radius:10px;background:var(--bg);font-size:.95rem;font-weight:600}
+.hint{color:var(--dim);font-size:.88rem}
+#send{background:#7d5a17}#send:hover{background:#64470f}#send:disabled{opacity:.6;cursor:default}
+input,select,textarea{font-size:16px}
+.msg:empty{display:none}.msg{margin-top:0;color:#a3281c}
+.done{display:none;background:#fff;border:1px solid rgba(34,26,16,.1);border-radius:16px;padding:28px;text-align:center}
+.done h2{font-family:var(--serif);font-size:1.6rem;margin-bottom:10px}.done p{margin-top:8px}
+.call a{color:#7d5a17}
+@media(max-width:480px){.wrap{padding:0 14px}form{padding:18px 16px}.navback{margin-right:58px}}
 </style>
 </head>
 <body>
-<button class="langbtn" id="langbtn">EN</button>
+<button class="langbtn" id="langbtn" type="button" aria-label="English / Español">EN</button>
 <div class="wrap">
   <nav class="nav">
     <a class="brand" href="/"><picture style="display:contents"><source srcset="/logo-crest-gold.webp" type="image/webp"/><img src="/logo-crest-gold.jpg?v=2" alt="Gamino Real Estate" width="512" height="512" decoding="async"/></picture>Gamino <em style="color:var(--gold)">Real Estate</em></a>
-    <a class="navback" href="/">← Inicio / Home</a>
+    <a class="navback" href="/" data-es="← Inicio" data-en="← Home">← Inicio</a>
   </nav>
   <header class="hero">
-    <h1 data-es="Agenda una visita" data-en="Book a viewing">Agenda una visita</h1>
-    <p class="sub">Elige el día y la hora que te acomodan — confirmamos por texto o correo el mismo día. / Pick a day and time — we confirm the same day, in English or Spanish.</p>
+    <h1 data-es="Agenda tu visita" data-en="Book your visit">Agenda tu visita</h1>
+    <p class="sub" data-es="Escoge un lugar, un día y una hora. Tu hora queda apartada y la familia te contacta para confirmarla." data-en="Pick a place, a day and a time. We hold your time and the family contacts you to confirm it.">Escoge un lugar, un día y una hora. Tu hora queda apartada y la familia te contacta para confirmarla.</p>
   </header>
   <form id="bookForm" novalidate>
-    <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off"/>
-    <div class="row">
-      <div><label for="name" data-es="Nombre *" data-en="Name *">Nombre / Name *</label><input id="name" name="name" required/></div>
-      <div><label for="phone" data-es="Teléfono *" data-en="Phone *">Teléfono / Phone *</label><input id="phone" name="phone" type="tel" required placeholder="(414) ..."/></div>
-    </div>
-    <div><label for="email">Correo / Email</label><input id="email" name="email" type="email"/></div>
-    <div><label for="property" data-es="¿Qué quieres ver? *" data-en="What do you want to see? *">¿Qué quieres ver? / What do you want to see? *</label>
-      <select id="property" name="property" required>
-        <option value="">— elige / choose —</option>
-        <option>Apto 6 · 1750 S. Muskego Ave (2º piso / 2nd floor)</option>
-        <option>Local comercial izquierdo · 1750 S. Muskego (1er piso / 1st floor)</option>
-        <option>Local comercial derecho · 1750 S. Muskego (1er piso / 1st floor)</option>
-        <option>Otro / Other — cuéntame / tell me below</option>
-      </select>
-    </div>
-    <div class="row">
-      <div><label for="movein" data-es="Fecha preferida" data-en="Preferred day">Fecha preferida / Preferred day</label><input id="movein" name="movein" type="date"/></div>
-      <div><label for="time" data-es="Hora" data-en="Time">Hora / Time</label>
-        <select id="time" name="time">
-          <option>Mañana / Morning (9a–12p)</option>
-          <option>Mediodía / Midday (12p–3p)</option>
-          <option>Tarde / Afternoon (3p–6p)</option>
-          <option>Noche / Evening (6p–8p)</option>
-        </select>
+    <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+    <fieldset><legend data-es="1. ¿Qué quieres ver?" data-en="1. What would you like to see?">1. ¿Qué quieres ver?</legend><div class="opts" id="units"><p class="hint" data-es="Cargando…" data-en="Loading…">Cargando…</p></div></fieldset>
+    <fieldset><legend data-es="2. ¿Qué día y a qué hora?" data-en="2. What day and time?">2. ¿Qué día y a qué hora?</legend><div class="days" id="days"></div><div class="slots" id="slots"><p class="hint" data-es="Cargando…" data-en="Loading…">Cargando…</p></div><p class="hint" style="margin-top:8px" data-es="Hora de Milwaukee." data-en="Milwaukee time.">Hora de Milwaukee.</p></fieldset>
+    <fieldset style="display:grid;gap:14px"><legend data-es="3. Tus datos" data-en="3. Your details">3. Tus datos</legend>
+      <div class="row">
+        <div><label for="name" data-es="Nombre *" data-en="Name *">Nombre *</label><input id="name" name="name" autocomplete="name" maxlength="120" required/></div>
+        <div><label for="phone" data-es="Teléfono *" data-en="Phone *">Teléfono *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required placeholder="(414) 555-0123"/></div>
       </div>
-    </div>
-    <div><label for="message" data-es="Notas" data-en="Notes">Notas / Notes</label><textarea id="message" name="message" rows="3"></textarea></div>
-    <label style="display:flex;gap:10px;align-items:flex-start;font-size:.8rem;line-height:1.45;font-weight:400;opacity:.85;margin:4px 0 12px;cursor:pointer"><input type="checkbox" name="contact_consent" value="yes" style="width:auto;margin-top:3px;flex:none"/> <span>(Opcional) Acepto que Gamino Real Estate me llame o me envíe mensajes de texto al número de arriba, incluso mediante tecnología automatizada y llamadas o mensajes de voz generados por IA o pregrabados. El consentimiento no es condición de compra ni de renta. Pueden aplicar tarifas de mensajes y datos; responde STOP para cancelar. / (Optional) I agree that Gamino Real Estate may call or text me at the number above, including by automated technology and AI-generated or prerecorded voice calls and texts. Consent is not a condition of purchase or rental. Msg &amp; data rates may apply; reply STOP to opt out.</span></label>
-      <button type="submit" data-es="Pedir mi visita" data-en="Request my viewing">Pedir mi visita</button>
-    <div class="msg" id="msg"></div>
-    <p class="call">¿Prefieres hablar ya? <a href="tel:+14148502272">(414) 850-CASA</a> — 24/7 · Se habla español</p>
-  <p class="call">o escríbenos por WhatsApp: <a href="https://wa.me/12624208842?text=Hola%20Gamino%20Real%20Estate%2C%20quiero%20agendar%20una%20visita" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">💬 WhatsApp</a></p>
+      <div><label for="email" data-es="Correo (opcional)" data-en="Email (optional)">Correo (opcional)</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200"/></div>
+      <div><label for="message" data-es="Notas (opcional)" data-en="Notes (optional)">Notas (opcional)</label><textarea id="message" name="message" rows="2" maxlength="1000"></textarea></div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:.8rem;line-height:1.45;font-weight:400;letter-spacing:0;text-transform:none;margin:0;cursor:pointer"><input type="checkbox" name="contact_consent" value="yes" style="width:auto;margin-top:3px;flex:none"/> <span>(Opcional) Acepto que Gamino Real Estate me llame o me envíe mensajes de texto al número de arriba, incluso mediante tecnología automatizada y llamadas o mensajes de voz generados por IA o pregrabados. El consentimiento no es condición de compra ni de renta. Pueden aplicar tarifas de mensajes y datos; responde STOP para cancelar. / (Optional) I agree that Gamino Real Estate may call or text me at the number above, including by automated technology and AI-generated or prerecorded voice calls and texts. Consent is not a condition of purchase or rental. Msg &amp; data rates may apply; reply STOP to opt out.</span></label>
+    </fieldset>
+    <div class="msg" id="msg" role="alert"></div>
+    <button type="submit" id="send" data-es="Pedir esta visita" data-en="Request this visit">Pedir esta visita</button>
   </form>
-  <footer>Familia Gamino · Two generations · <b style="color:var(--gold)">gaminorealestate.com</b></footer>
+  <section class="done" id="done" tabindex="-1"></section>
+  <p class="call"><span data-es="¿Prefieres hablar?" data-en="Rather talk?">¿Prefieres hablar?</span> <a href="tel:+14148502272">(414) 850-CASA (2272)</a></p>
+  <footer>Familia Gamino · <b style="color:#7d5a17">gaminorealestate.com</b> · Equal Housing Opportunity</footer>
 </div>
+<script src="/assets/supa-config.js"></script>
 <script>
-document.getElementById('bookForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const f = e.target, m = document.getElementById('msg');
-  const d = Object.fromEntries(new FormData(f).entries());
-  if (d.company) { m.textContent = '¡Listo!'; return; }
-  if (!d.name || !d.phone || !d.property) { m.textContent = 'Falta: nombre, teléfono y propiedad / Name, phone and property required'; return; }
-  m.textContent = 'Enviando…';
-  try {
-    const r = await fetch('/api/apply', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...d, company: d.company, contact_pref: 'text', source: 'appointment_request',
-        submittedFrom: location.href, lang: 'es' }) });
-    const j = await r.json();
-    if (j.ok) {
-      m.className = 'msg ok';
-      m.textContent = '¡Listo, ' + (d.name.split(' ')[0] || '') + '! Te confirmamos hoy por texto. Te llamamos al ' + d.phone + '.';
-      f.reset();
-    } else { m.textContent = 'Algo falló — llámanos: (414) 850-CASA'; }
-  } catch (_) { m.textContent = 'Sin conexión — llámanos: (414) 850-CASA'; }
-});
+(function(){
+  var $=function(id){return document.getElementById(id)}, form=$('bookForm'), msg=$('msg'), q=new URLSearchParams(location.search);
+  var lang=q.get('lang')||localStorage.getItem('gre_lang')||localStorage.getItem('gamino-lang')||'es'; lang=lang==='en'?'en':'es';
+  var units=null, slots=null, unit=q.get('unit')||'', day='', slot='', last=null, TZ='America/Chicago';
+  var T={es:{none:'No hay horas abiertas ahorita. Llámanos: (414) 850-2272.',nounit:'Todo está rentado ahorita. Llámanos y te avisamos primero: (414) 850-2272.',load:'No pudimos cargar las horas. Llámanos: (414) 850-2272.',
+      pu:'Escoge qué quieres ver.',ps:'Escoge un día y una hora.',pn:'Escribe tu nombre.',pp:'Escribe un teléfono de 10 dígitos.',sending:'Enviando…',
+      slot_taken:'Esa hora se acaba de ocupar. Escoge otra, por favor.',unit_not_available:'Ese lugar ya no está disponible. Escoge otro, por favor.',already_requested:'Ya tienes 2 visitas pedidas con ese teléfono. Llámanos para cambiarlas: (414) 850-2272.',
+      missing_fields:'Falta tu nombre o teléfono.',call_us:'No pudimos tomar tu visita en línea. Llámanos: (414) 850-2272.',fail:'No se pudo enviar. Llámanos: (414) 850-2272.',
+      h:'¡Listo! Pedimos tu visita',p:'Apartamos esta hora. Todavía falta que la familia la confirme; te vamos a contactar.',ref:'Tu número de visita: ',ask:'Renta: pregúntanos',mo:'/mes'},
+    en:{none:'No open times right now. Call us: (414) 850-2272.',nounit:'Everything is rented right now. Call us and we will tell you first: (414) 850-2272.',load:'We could not load the times. Call us: (414) 850-2272.',
+      pu:'Pick what you would like to see.',ps:'Pick a day and a time.',pn:'Please write your name.',pp:'Please write a 10-digit phone number.',sending:'Sending…',
+      slot_taken:'That time was just taken. Please pick another.',unit_not_available:'That place is no longer available. Please pick another.',already_requested:'You already have 2 visits requested with that phone. Call us to change them: (414) 850-2272.',
+      missing_fields:'Your name or phone is missing.',call_us:'We could not take your visit online. Call us: (414) 850-2272.',fail:'Could not send. Call us: (414) 850-2272.',
+      h:'Done! Your visit is requested',p:'We are holding this time. The family still has to confirm it; we will contact you.',ref:'Your visit number: ',ask:'Rent: ask us',mo:'/mo'}};
+  function t(k){return T[lang][k]}
+  function loc(){return lang==='en'?'en-US':'es-MX'}
+  function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat(loc(),o).format(new Date(d))}
+  function time(d){return new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(new Date(d))}
+  function key(d){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(d))}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function rpc(fn,body){return fetch(GRE_SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',headers:{apikey:GRE_SUPA.key,authorization:'Bearer '+GRE_SUPA.key,'content-type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+  function radio(cls,name,value,checked,on){var l=el('label',cls),i=el('input');i.type='radio';i.name=name;i.value=value;i.checked=checked;i.addEventListener('change',on);l.appendChild(i);return l}
+  function drawUnits(){if(!units)return;var box=$('units');box.textContent='';if(!units.length){box.appendChild(el('p','hint',t('nounit')));return}
+    units.forEach(function(u){var l=radio('opt','unit',u.unit_id,u.unit_id===unit,function(){unit=u.unit_id;msg.textContent=''}),s=el('span');
+      s.appendChild(el('b','',(lang==='en'?u.title_en:u.title_es)||('#'+u.unit_number)));
+      s.appendChild(document.createTextNode(u.address+' · '+(u.rent?'$'+Number(u.rent).toLocaleString('en-US')+t('mo'):t('ask'))));l.appendChild(s);box.appendChild(l)})}
+  function drawTimes(){if(!slots)return;var db=$('days'),sb=$('slots');db.textContent='';sb.textContent='';if(!slots.length){sb.appendChild(el('p','hint',t('none')));return}
+    var by={};slots.forEach(function(s){(by[key(s.starts_at)]=by[key(s.starts_at)]||[]).push(s.starts_at)});var ks=Object.keys(by).sort();if(!by[day])day=ks[0];
+    if(slot&&!slots.some(function(s){return s.starts_at===slot}))slot='';
+    ks.forEach(function(k){var d=by[k][0],b=el('button','day');b.type='button';b.setAttribute('aria-pressed',k===day);b.appendChild(document.createTextNode(fmt(d,{weekday:'short'})));b.appendChild(el('b','',fmt(d,{month:'short',day:'numeric'})));
+      b.addEventListener('click',function(){var x=db.scrollLeft;day=k;slot='';drawTimes();db.scrollLeft=x});db.appendChild(b)});
+    by[day].forEach(function(d){var l=radio('slot','slot',d,d===slot,function(){slot=d;msg.textContent=''});l.appendChild(el('span','',time(d)));sb.appendChild(l)})}
+  function drawDone(){if(!last)return;var d=$('done');d.textContent='';d.appendChild(el('h2','',t('h')));d.appendChild(el('p','',fmt(last.starts_at,{weekday:'long',month:'long',day:'numeric'})+' · '+time(last.starts_at)));d.appendChild(el('p','',last.unit));d.appendChild(el('p','',t('p')));if(last.ref)d.appendChild(el('p','hint',t('ref')+last.ref))}
+  function apply(){document.documentElement.lang=lang;document.querySelectorAll('[data-es]').forEach(function(e){e.textContent=lang==='en'?e.dataset.en:e.dataset.es});$('langbtn').textContent=lang==='es'?'EN':'ES';msg.textContent='';drawUnits();drawTimes();drawDone()}
+  $('langbtn').addEventListener('click',function(){lang=lang==='es'?'en':'es';localStorage.setItem('gamino-lang',lang);localStorage.setItem('gre_lang',lang);apply()});
+  function loadTimes(){return rpc('visit_open_slots').then(function(r){slots=r;drawTimes()})}
+  apply();
+  rpc('get_listings').then(function(r){units=r;if(!r.some(function(u){return u.unit_id===unit}))unit='';drawUnits()}).catch(function(){$('units').textContent=t('load')});
+  loadTimes().catch(function(){$('slots').textContent=t('load')});
+  form.addEventListener('submit',function(e){e.preventDefault();var d=Object.fromEntries(new FormData(form).entries()),b=$('send');
+    var bad=!unit?'pu':!slot?'ps':!d.name.trim()?'pn':d.phone.replace(/\D/g,'').length<10?'pp':'';
+    if(bad){msg.textContent=t(bad);if(bad==='pn')$('name').focus();if(bad==='pp')$('phone').focus();return}
+    b.disabled=true;b.textContent=t('sending');msg.textContent='';
+    rpc('book_visit',{p_unit:unit,p_start:slot,p_name:d.name,p_phone:d.phone,p_email:d.email||null,p_lang:lang,p_notes:d.message||null,p_consent:d.contact_consent==='yes',p_page:location.origin+location.pathname,p_company:d.company||null}).then(function(r){
+      if(r.ok){last={starts_at:r.starts_at||slot,unit:r.unit||'',ref:r.ref||''};form.style.display='none';$('done').style.display='block';drawDone();$('done').focus();window.scrollTo(0,0);if(typeof gtag==='function')gtag('event','generate_lead',{method:'visit_booking'});return}
+      msg.textContent=T[lang][r.error]||t('fail');if(r.error==='slot_taken'){slot='';return loadTimes()}
+    }).catch(function(){msg.textContent=t('fail')}).then(function(){b.disabled=false;b.textContent=lang==='en'?b.dataset.en:b.dataset.es});
+  });
+})();
 </script>
-
-// EN/ES toggle
-const LANG_BTN = document.getElementById('langbtn');
-function applyLang(l){
-  document.querySelectorAll('[data-es]').forEach(el => { el.textContent = l === 'en' ? el.dataset.en : el.dataset.es; });
-  localStorage.setItem('gamino-lang', l);
-  if (LANG_BTN) LANG_BTN.textContent = l === 'es' ? 'EN' : 'ES';
-  document.documentElement.lang = l;
-}
-if (LANG_BTN) LANG_BTN.addEventListener('click', () => applyLang(localStorage.getItem('gamino-lang') === 'en' ? 'es' : 'en'));
-applyLang(localStorage.getItem('gamino-lang') || 'es');
 </body>
 </html>

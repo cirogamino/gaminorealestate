@@ -218,11 +218,11 @@ img{max-width:100%;display:block}
 .voces .vsig{color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-top:16px}
 #gmap .leaflet-tile{filter:brightness(.94) saturate(1.06)}
 .mapcred{text-align:right;font-size:.64rem;color:var(--text-dim);margin-top:8px;letter-spacing:.02em;opacity:.7}
-.callfab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#fff;padding:14px 20px;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.30);letter-spacing:.02em}
+.callfab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#241b10;color:#fff;padding:14px 20px;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.30);letter-spacing:.02em}
 .callfab:hover{filter:brightness(1.07);transform:translateY(-2px)}
 .callfab svg{width:18px;height:18px;fill:currentColor}
 @media(max-width:600px){.callfab{padding:12px 16px;font-size:.86rem;right:12px;bottom:12px}}
-.talkfab{position:fixed;right:18px;bottom:74px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#241b10;color:#fff;padding:13px 20px;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.32)}.talkfab:hover{filter:brightness(1.2)}.talkfab svg{width:18px;height:18px;fill:currentColor}@media(max-width:600px){.talkfab{padding:11px 15px;font-size:.8rem;right:12px;bottom:64px}}
+.talkfab{position:fixed;right:18px;bottom:74px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#7d5a17;color:#fff;padding:13px 20px;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.32)}.talkfab:hover{filter:brightness(1.2)}.talkfab svg{width:18px;height:18px;fill:currentColor}@media(max-width:600px){.talkfab{padding:11px 15px;font-size:.8rem;right:12px;bottom:64px}}
 .welcomecut{position:fixed;left:16px;bottom:14px;z-index:55;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:wcfloat 5s ease-in-out infinite}
 .welcomecut img{height:236px;width:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.30))}
 .wc-bubble{background:var(--gold);color:#fff;font-family:var(--serif);font-size:.92rem;padding:8px 14px;border-radius:14px 14px 14px 3px;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,.22);white-space:nowrap}
@@ -349,7 +349,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     }
   }
 }
-<\/script>
+</script>
 </head>
 <body>
 
@@ -385,8 +385,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <h1 data-i="hero.h1" data-html>Tu próximo hogar<br/>tiene <em>historia</em>.</h1>
     <p class="lead" data-i="hero.p">Somos la familia Gamino. Dos generaciones cuidando edificios históricos en el sur de Milwaukee, con nuestras propias manos, y a la gente que vive en ellos. Sin call centers ni intermediarios: trato directo, en tu idioma.</p>
     <div class="ctas">
-      <a href="#disponibles" class="btn btn-gold" data-i="hero.c1">Ver disponibles →</a>
-      <a href="#solicitar" class="btn btn-ghost" data-i="hero.c2">Solicitar una renta</a>
+      <a href="/agenda" class="btn btn-gold" data-i="hero.c1">Agenda tu visita →</a>
+      <a href="#disponibles" class="btn btn-ghost" data-i="hero.c2">Ver disponibles</a>
     </div>
   </div>
   <div class="hero-dots" id="dots"></div>
@@ -670,7 +670,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <script>
 const D={en:{
- 'nav.avail':'★ Available Today ★', 'avail.t':'Available today: apartments and storefronts',
+ 'fab.book':'Book your visit','nav.avail':'★ Available Today ★', 'avail.t':'Available today: apartments and storefronts',
  'dp.k':'Available now','dp.h2':'What’s <em>available today</em>.','dp.p':'Updated directly by the family. Call, book a viewing, or apply in minutes, free.','dp.none':'Don’t see what you need? Leave your email and you’ll hear first.','dp.notify':'Notify me →',
  'avail.s':'Fresh on the market — get notified before anyone else.',
  'avail.btn':'Notify me',
@@ -678,7 +678,7 @@ const D={en:{
  'hero.kicker':'Family-owned · Milwaukee, Wisconsin',
  'hero.h1':'Your next home<br/>has <em>history</em>.',
  'hero.p':"We're the Gamino family. Two generations caring for historic buildings on Milwaukee's south side, with our own hands, and for the people who live in them. No call centers, no middlemen, just direct personal service in your language.",
- 'hero.c1':'See what’s available →','hero.c2':'Apply to rent',
+ 'hero.c1':'Book your visit →','hero.c2':'See what’s available',
  'st.1':'buildings','st.2':'units','st.3':'years of history','st.4':'generations of family',
  'val.h2':'Why rent <em>with the family</em>.',
  'val.p':"We don't manage hundreds of units for an investment fund. We manage our own, in the neighborhoods we grew up in, and we answer the phone ourselves.",
@@ -819,7 +819,12 @@ form.addEventListener('submit',async(e)=>{e.preventDefault();msg.className='form
 })();
 </script>
 <a class="callfab" href="tel:+14148502272" aria-label="Llamar a Gamino Real Estate / Call Gamino Real Estate"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg><span>(414) 850-CASA (2272)</span></a>
-<a class="talkfab" href="https://app.reception.ai/smb-public/book/gamino-real-estate" target="_blank" rel="noopener" aria-label="Talk to our AI receptionist / Habla con nuestra recepcionista"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z"/></svg><span>Talk to us now</span></a>
+<a class="talkfab" href="/agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zm-2 8h14v9H5z"/></svg><span data-i="fab.book">Agenda tu visita</span></a>
+<script>
+// The floating booking button waits until the big one in the hero scrolls away, so they never overlap.
+(function(){var c=document.querySelector('.hero .ctas'),f=document.querySelector('.talkfab');if(!c||!f||!window.IntersectionObserver)return;
+new IntersectionObserver(function(e){f.style.visibility=e[0].isIntersecting?'hidden':'visible'}).observe(c)})();
+</script>
 <div class="welcomecut" aria-hidden="true"><div class="wc-bubble">¡Bienvenidos!<span>Welcome to the family</span></div><img src="/carlos-rosario-welcome-800.webp" loading="lazy" decoding="async" alt="Carlos y Rosario Gamino les dan la bienvenida"/></div>
 
 <script>
@@ -852,12 +857,13 @@ if(hf){hf.addEventListener('submit',async(e)=>{e.preventDefault();const d=Object
     document.getElementById('dgrid').innerHTML=L.map(function(u){
       var title=(en?u.title_en:u.title_es)||u.unit_number, desc=(en?u.desc_en:u.desc_es)||'';
       var rent=u.rent?('$'+Number(u.rent).toLocaleString('en-US')+'<small>'+(en?'/mo':'/mes')+'</small>'):(en?'Ask about rent':'Pregunta por renta');
-      var apply=u.unit_type==='commercial'?'':'<a class="btn btn-gold" href="#solicitar" data-unit="'+esc(u.address+' #'+u.unit_number)+'">'+(en?'Apply':'Solicitar')+'</a>';
+      var book='<a class="btn btn-gold" href="/agenda'+(u.unit_id?'?unit='+esc(u.unit_id):'')+'">'+(en?'Book a visit':'Agendar visita')+'</a>';
+      var apply=u.unit_type==='commercial'?'':'<a class="btn btn-ghost" href="#solicitar" data-unit="'+esc(u.address+' #'+u.unit_number)+'">'+(en?'Apply':'Solicitar')+'</a>';
       return '<article class="dcard"><div class="dimg" style="background-image:url(\''+esc(img(u.photo))+'\')"><span class="now">'+esc(when(u,en)||(en?'Available':'Disponible'))+'</span></div><div class="din">'
         +'<span class="dtag">'+esc(u.neighborhood||u.property_name)+'</span><h3>'+esc(title)+'</h3><p class="dmeta">'+esc(u.address)+(beds(u,en)?' · '+esc(beds(u,en)):'')+'</p>'
         +(desc?'<p class="ddesc">'+esc(desc)+'</p>':'')+'<p class="drent">'+rent+'</p>'
         +(u.video?'<a class="dvid" href="'+esc(u.video)+'" target="_blank" rel="noopener">▶ '+(en?'Video walkthrough':'Recorrido en video')+'</a>':'')
-        +'<div class="dact">'+apply+'<a class="btn btn-ghost" href="tel:+14148502272">(414) 850-CASA</a><a class="btn btn-ghost" href="/propiedades/'+esc(u.property_slug)+'.html">'+(en?'Building':'Edificio')+'</a></div></div></article>'}).join('');
+        +'<div class="dact">'+book+apply+'<a class="btn btn-ghost" href="tel:+14148502272">(414) 850-CASA</a><a class="btn btn-ghost" href="/propiedades/'+esc(u.property_slug)+'.html">'+(en?'Building':'Edificio')+'</a></div></div></article>'}).join('');
     var apts=L.filter(function(u){return u.unit_type!=='commercial'}).length, com=L.length-apts;
     var t=document.getElementById('availT');if(t){t.textContent=en?('Available today: '+apts+(apts===1?' apartment':' apartments')+(com?' + '+com+(com===1?' storefront':' storefronts'):'')):('Disponible hoy: '+apts+(apts===1?' apartamento':' apartamentos')+(com?' + '+com+(com===1?' local':' locales'):''))}
   }
